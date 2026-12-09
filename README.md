@@ -120,7 +120,7 @@ any dark color.
 - [ ] Replace every `[PLACEHOLDER]` string in `content/en.ts` with confirmed information.
 - [ ] Replace the fake phone number, email, and address.
 - [ ] Point the contact form at the production inbox: add and verify
-      `1215goldendays@gmail.com` under Linked Emails in Formspree, then change the form's
+      `info@goldendaysadhc.net` under Linked Emails in Formspree, then change the form's
       "Send emails to" address. (The site already shows this email.)
 - [ ] Add real photos of the building, the rooms, and the buses.
 - [ ] Set `NEXT_PUBLIC_FORM_ENDPOINT` and `NEXT_PUBLIC_SITE_URL` in Vercel.
