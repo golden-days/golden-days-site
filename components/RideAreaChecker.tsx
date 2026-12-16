@@ -46,6 +46,21 @@ type Result =
 const NAVY = "#30317e";
 const GOLD = "#e0b64a";
 
+/** Up to 8 places or ZIPs that start with (or contain) what was typed. */
+function suggest(query: string): string[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const options = [
+    ...servicePlaces.map((place) => ({ label: place.name, keys: [place.name, ...place.aliases] })),
+    ...serviceZips.map((entry) => ({ label: `${entry.zip} ${entry.town}`, keys: [entry.zip, entry.town] })),
+  ];
+  const starts = options.filter((o) => o.keys.some((k) => k.toLowerCase().startsWith(q)));
+  const contains = options.filter(
+    (o) => !starts.includes(o) && q.length >= 3 && o.keys.some((k) => k.toLowerCase().includes(q)),
+  );
+  return [...starts, ...contains].slice(0, 8).map((o) => o.label);
+}
+
 /**
  * "Do you drive to my ZIP code?" box plus a map of the ZIP codes we usually
  * serve. The map uses OpenStreetMap tiles and loads only in the browser.
@@ -71,6 +86,8 @@ export default function RideAreaChecker({
   const inputId = useId();
   const resultId = useId();
   const listId = useId();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
 
   useEffect(() => {
     let cancelled = false;
@@ -132,9 +149,13 @@ export default function RideAreaChecker({
     };
   }, [text.centerLabel]);
 
-  function check(event: FormEvent) {
-    event.preventDefault();
-    const typed = zip.trim();
+  const suggestions = suggest(zip);
+
+  function check(event?: FormEvent, value?: string) {
+    event?.preventDefault();
+    setOpen(false);
+    setActive(-1);
+    const typed = (value ?? zip).trim();
     const zipMatch = typed.match(/^(\d{5})\b/);
     const map = mapRef.current;
 
@@ -203,23 +224,69 @@ export default function RideAreaChecker({
           <label htmlFor={inputId} className="block font-semibold">
             {text.inputLabel}
           </label>
-          <input
-            id={inputId}
-            list={listId}
-            autoComplete="off"
-            value={zip}
-            onChange={(event) => setZip(event.target.value)}
-            aria-describedby={result ? resultId : undefined}
-            className="mt-1 block min-h-12 w-full rounded-lg border-2 border-navy bg-white px-4 text-xl"
-          />
-          <datalist id={listId}>
-            {servicePlaces.map((place) => (
-              <option key={place.name} value={place.name} />
-            ))}
-            {serviceZips.map((entry) => (
-              <option key={entry.zip} value={`${entry.zip} ${entry.town}`} />
-            ))}
-          </datalist>
+          <div className="relative mt-1">
+            <input
+              id={inputId}
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={open && suggestions.length > 0}
+              aria-controls={listId}
+              aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+              autoComplete="off"
+              value={zip}
+              onChange={(event) => {
+                setZip(event.target.value);
+                setOpen(true);
+                setActive(-1);
+              }}
+              onFocus={() => setOpen(true)}
+              onBlur={() => setTimeout(() => setOpen(false), 150)}
+              onKeyDown={(event) => {
+                if (!open || suggestions.length === 0) return;
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  setActive((i) => (i + 1) % suggestions.length);
+                } else if (event.key === "ArrowUp") {
+                  event.preventDefault();
+                  setActive((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
+                } else if (event.key === "Enter" && active >= 0) {
+                  event.preventDefault();
+                  const picked = suggestions[active];
+                  setZip(picked);
+                  check(undefined, picked);
+                } else if (event.key === "Escape") {
+                  setOpen(false);
+                }
+              }}
+              aria-describedby={result ? resultId : undefined}
+              className="block min-h-12 w-full rounded-lg border-2 border-navy bg-white px-4 text-xl"
+            />
+            {open && suggestions.length > 0 ? (
+              <ul
+                id={listId}
+                role="listbox"
+                className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 list-none overflow-auto rounded-lg border-2 border-navy bg-white py-1 shadow-lg"
+              >
+                {suggestions.map((option, index) => (
+                  <li
+                    key={option}
+                    id={`${listId}-${index}`}
+                    role="option"
+                    aria-selected={index === active}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      setZip(option);
+                      check(undefined, option);
+                    }}
+                    onMouseEnter={() => setActive(index)}
+                    className={`cursor-pointer px-4 py-2 text-lg ${index === active ? "bg-cream text-navy" : ""}`}
+                  >
+                    {option}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
         </div>
         <button
           type="submit"
@@ -254,7 +321,7 @@ export default function RideAreaChecker({
         ) : null}
       </div>
 
-      <figure className="mt-8">
+      <figure className="relative isolate z-0 mt-8">
         <div
           ref={mapElement}
           role="img"
