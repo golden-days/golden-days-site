@@ -1,7 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { CircleMarker, Map as LeafletMap } from "leaflet";
 import { centerPosition, findServiceZip, isCoreZip, serviceZips, type ServiceZip } from "@/lib/serviceArea";
 
@@ -41,14 +41,12 @@ export default function RideAreaChecker({
   phoneDisplay,
   phoneHref,
   compact = false,
-  mapLink,
 }: {
   text: RideAreaText;
   phoneDisplay: string;
   phoneHref: string;
-  /** Home page version: smaller heading, no map, a link to the full map instead. */
+  /** Home page version: smaller heading, no intro line. */
   compact?: boolean;
-  mapLink?: ReactNode;
 }) {
   const [zip, setZip] = useState("");
   const [result, setResult] = useState<Result>(null);
@@ -59,7 +57,6 @@ export default function RideAreaChecker({
   const resultId = useId();
 
   useEffect(() => {
-    if (compact) return;
     let cancelled = false;
     let map: LeafletMap | null = null;
     const markers = markersRef.current;
@@ -113,7 +110,7 @@ export default function RideAreaChecker({
       mapRef.current = null;
       markers.clear();
     };
-  }, [text.centerLabel, compact]);
+  }, [text.centerLabel]);
 
   function check(event: FormEvent) {
     event.preventDefault();
@@ -205,9 +202,6 @@ export default function RideAreaChecker({
         ) : null}
       </div>
 
-      {compact ? mapLink : null}
-
-      {compact ? null : (
       <figure className="mt-8">
         <div
           ref={mapElement}
@@ -231,7 +225,6 @@ export default function RideAreaChecker({
           <span className="mt-1 block">{text.mapCaption}</span>
         </figcaption>
       </figure>
-      )}
     </div>
   );
 }

@@ -124,16 +124,6 @@ export default async function HomePage() {
             text={t.transportation.rideArea}
             phoneDisplay={t.contact.phoneDisplay}
             phoneHref={t.contact.phoneHref}
-            mapLink={
-              <p className="mt-2">
-                <LocaleLink
-                  href="/transportation#zip"
-                  className="inline-flex min-h-12 items-center font-semibold text-navy underline decoration-2 underline-offset-4 hover:text-navy-dark"
-                >
-                  {t.transportation.rideArea.mapLinkLabel}
-                </LocaleLink>
-              </p>
-            }
           />
         </div>
       </Section>

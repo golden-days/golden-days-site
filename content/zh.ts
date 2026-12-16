@@ -475,7 +475,6 @@ export const zh: Content = {
       mapLabel: "Golden Days 平常接送的郵遞區號地圖，以 West Sacramento 的中心為中心。",
       mapCaption: "每個點是郵遞區號的中心，不是住家地址。地圖：OpenStreetMap。",
       centerLabel: "Golden Days",
-      mapLinkLabel: "查看我們接送地區的地圖",
       legendOther: "我們平常接送的地區",
       legendMaybe: "有時會到，請來電確認",
     },
@@ -870,7 +869,7 @@ export const zh: Content = {
       {
         heading: "地圖與 cookie",
         paragraphs: [
-          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。交通接送頁面也會顯示 OpenStreetMap 的地圖。地圖載入時，OpenStreetMap 會取得您的 IP 位址以傳送地圖圖片，但不會設定 cookie。您在接送查詢中輸入的郵遞區號只會留在您的瀏覽器裡，不會傳送到任何地方。",
+          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。首頁和交通接送頁面也會顯示 OpenStreetMap 的地圖。地圖載入時，OpenStreetMap 會取得您的 IP 位址以傳送地圖圖片，但不會設定 cookie。您在接送查詢中輸入的郵遞區號只會留在您的瀏覽器裡，不會傳送到任何地方。",
         ],
       },
       {

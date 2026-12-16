@@ -488,7 +488,6 @@ export const en = {
       mapLabel: "Map of the ZIP codes Golden Days usually drives to, around the center in West Sacramento.",
       mapCaption: "Each dot is the middle of a ZIP code, not a home address. Map: OpenStreetMap.",
       centerLabel: "Golden Days",
-      mapLinkLabel: "See the map of where we drive",
       legendOther: "Areas we usually drive to",
       legendMaybe: "Sometimes, call to check",
     },
@@ -887,7 +886,7 @@ export const en = {
       {
         heading: "Maps and cookies",
         paragraphs: [
-          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own. The Transportation page also shows a map from OpenStreetMap. When it loads, OpenStreetMap receives your IP address so it can send the map pictures; it does not set cookies. A ZIP code you type in the ride checker stays in your browser and is not sent anywhere.",
+          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own. The home page and the Transportation page also show a map from OpenStreetMap. When it loads, OpenStreetMap receives your IP address so it can send the map pictures; it does not set cookies. A ZIP code you type in the ride checker stays in your browser and is not sent anywhere.",
         ],
       },
       {
