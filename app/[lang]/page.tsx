@@ -4,6 +4,7 @@ import ContactDetails from "@/components/ContactDetails";
 import ContactForm from "@/components/ContactForm";
 import MapEmbed from "@/components/MapEmbed";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
+import RideAreaChecker from "@/components/RideAreaChecker";
 import Section from "@/components/Section";
 import ServiceIcon from "@/components/ServiceIcon";
 import Sunburst from "@/components/Sunburst";
@@ -116,6 +117,24 @@ export default async function HomePage() {
               </LocaleLink>
             </p>
           </div>
+        </div>
+        <div className="mt-10 rounded-xl border-2 border-gold-deep bg-cream p-6">
+          <RideAreaChecker
+            compact
+            text={t.transportation.rideArea}
+            phoneDisplay={t.contact.phoneDisplay}
+            phoneHref={t.contact.phoneHref}
+            mapLink={
+              <p className="mt-2">
+                <LocaleLink
+                  href="/transportation#zip"
+                  className="inline-flex min-h-12 items-center font-semibold text-navy underline decoration-2 underline-offset-4 hover:text-navy-dark"
+                >
+                  {t.transportation.rideArea.mapLinkLabel}
+                </LocaleLink>
+              </p>
+            }
+          />
         </div>
       </Section>
 
