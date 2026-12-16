@@ -382,7 +382,7 @@ export const en = {
       { time: "12:00 PM", text: "Guests and Speakers / Music / Individual Physical Therapy" },
       { time: "12:30 PM", text: "Crafts / Individual Occupational Therapy" },
       { time: "1:00 PM", text: "Lunch" },
-      { time: "1:30 PM", text: "Rides home" },
+      { time: "1:30 PM", text: "Movie / Discussion; first rides home leave" },
     ],
     rotatingHeading: "Rotating activities",
     rotatingIntro: "Activities rotate through the week. Bingo happens several times a week, and we go on outings to local stores, markets, and parks.",
