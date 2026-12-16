@@ -3,7 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { CircleMarker, Map as LeafletMap } from "leaflet";
-import { centerPosition, findServiceZip, serviceZips, type ServiceZip } from "@/lib/serviceArea";
+import { centerPosition, findServiceZip, isCoreZip, serviceZips, type ServiceZip } from "@/lib/serviceArea";
 
 export type RideAreaText = {
   heading: string;
@@ -13,16 +13,19 @@ export type RideAreaText = {
   invalid: string;
   found: string;
   foundNext: string;
+  maybe: string;
   notFound: string;
   mapLabel: string;
   mapCaption: string;
   centerLabel: string;
   legendWestSac: string;
   legendOther: string;
+  legendMaybe: string;
 };
 
 type Result =
   | { kind: "found"; entry: ServiceZip }
+  | { kind: "maybe"; entry: ServiceZip }
   | { kind: "notFound"; zip: string }
   | { kind: "invalid" }
   | null;
@@ -72,11 +75,12 @@ export default function RideAreaChecker({
 
       const bounds = L.latLngBounds([]);
       for (const entry of serviceZips) {
+        const core = isCoreZip(entry);
         const marker = L.circleMarker([entry.lat, entry.lng], {
           radius: 9,
-          color: "#ffffff",
-          weight: 2,
-          fillColor: entry.westSac ? GOLD : NAVY,
+          color: core ? "#ffffff" : NAVY,
+          weight: core ? 2 : 3,
+          fillColor: entry.westSac ? GOLD : core ? NAVY : "#ffffff",
           fillOpacity: 0.9,
         })
           .bindTooltip(`${entry.zip} · ${entry.town}`)
@@ -119,7 +123,7 @@ export default function RideAreaChecker({
       setResult({ kind: "notFound", zip: cleaned });
       return;
     }
-    setResult({ kind: "found", entry });
+    setResult({ kind: isCoreZip(entry) ? "found" : "maybe", entry });
     const map = mapRef.current;
     const marker = markersRef.current.get(entry.zip);
     if (map && marker) {
@@ -129,8 +133,10 @@ export default function RideAreaChecker({
   }
 
   const message =
-    result?.kind === "found"
-      ? text.found.replace("{town}", result.entry.town).replace("{zip}", result.entry.zip)
+    result?.kind === "found" || result?.kind === "maybe"
+      ? (result.kind === "found" ? text.found : text.maybe)
+          .replace("{town}", result.entry.town)
+          .replace("{zip}", result.entry.zip)
       : result?.kind === "notFound"
         ? text.notFound.replace("{zip}", result.zip)
         : result?.kind === "invalid"
@@ -201,9 +207,17 @@ export default function RideAreaChecker({
             <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full" style={{ background: GOLD }} />
             {text.legendWestSac}
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="mr-4 inline-flex items-center gap-2">
             <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full" style={{ background: NAVY }} />
             {text.legendOther}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-block h-4 w-4 rounded-full border-[3px] bg-white"
+              style={{ borderColor: NAVY }}
+            />
+            {text.legendMaybe}
           </span>
           <span className="mt-1 block">{text.mapCaption}</span>
         </figcaption>

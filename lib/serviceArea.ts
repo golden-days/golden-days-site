@@ -63,6 +63,38 @@ export const serviceZips: ServiceZip[] = [
   { zip: "95758", town: "Elk Grove", lat: 38.4243, lng: -121.437 },
 ];
 
+/**
+ * ZIPs farther than this (straight line from the center) get "call us, it
+ * depends on the day's route" instead of "yes". Wyatt 2026-12-16: keep rides
+ * under 60 minutes; past about 12 miles they start to go over.
+ */
+export const coreRadiusMiles = 12;
+
+export function milesFromCenter(entry: { lat: number; lng: number }): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(entry.lat - centerPosition.lat);
+  const dLng = toRad(entry.lng - centerPosition.lng);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(centerPosition.lat)) * Math.cos(toRad(entry.lat)) * Math.sin(dLng / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(a));
+}
+
+/**
+ * A town is all one answer: if any of its ZIPs is past the radius, every ZIP in
+ * that town gets "call us" (so one Elk Grove ZIP never says yes while the next
+ * says maybe). Sacramento itself is too big for that, so it goes by ZIP.
+ */
+const outerTowns = new Set(
+  serviceZips
+    .filter((entry) => !entry.town.startsWith("Sacramento") && milesFromCenter(entry) > coreRadiusMiles)
+    .map((entry) => entry.town),
+);
+
+export function isCoreZip(entry: ServiceZip): boolean {
+  return milesFromCenter(entry) <= coreRadiusMiles && !outerTowns.has(entry.town);
+}
+
 export function findServiceZip(zip: string): ServiceZip | undefined {
   return serviceZips.find((entry) => entry.zip === zip);
 }
