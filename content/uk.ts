@@ -431,6 +431,7 @@ export const uk: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Місце для фото — підйомник для інвалідного візка в автобусі Golden Days",

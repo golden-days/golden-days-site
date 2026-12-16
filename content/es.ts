@@ -431,6 +431,7 @@ export const es: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Espacio para foto - elevador para silla de ruedas en un autobús de Golden Days",

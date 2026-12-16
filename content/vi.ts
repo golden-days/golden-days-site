@@ -431,6 +431,7 @@ export const vi: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Chỗ dành cho ảnh - bệ nâng xe lăn trên xe buýt Golden Days",

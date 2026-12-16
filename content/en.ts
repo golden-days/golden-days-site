@@ -444,6 +444,21 @@ export const en = {
         ],
       },
     ],
+    rideArea: {
+      heading: "Do we drive to your ZIP code?",
+      intro: "Type your ZIP code to see if it is on our usual routes. The map shows the ZIP codes we drive to.",
+      inputLabel: "Your ZIP code",
+      button: "Check",
+      invalid: "Please enter a 5-digit ZIP code.",
+      found: "Yes. We usually drive to {town} ({zip}).",
+      foundNext: "Call us to set up rides:",
+      notFound: "{zip} is not on our usual routes, but we may still be able to help. Call us with your address and we will check:",
+      mapLabel: "Map of the ZIP codes Golden Days usually drives to, around the center in West Sacramento.",
+      mapCaption: "Each dot is the middle of a ZIP code, not a home address. Map: OpenStreetMap.",
+      centerLabel: "Golden Days",
+      legendWestSac: "West Sacramento",
+      legendOther: "Other areas we drive to",
+    },
     secondPhoto: {
       kind: "bus" as const,
       label: "Photo placeholder - wheelchair lift on a Golden Days bus",
@@ -814,7 +829,7 @@ export const en = {
     },
     heading: "Privacy",
     lead: "This page explains in plain words what this website does with your information.",
-    updated: "Last updated: October 2026",
+    updated: "Last updated: December 2026",
     sections: [
       {
         heading: "If you send us a message",
@@ -839,7 +854,7 @@ export const en = {
       {
         heading: "Maps and cookies",
         paragraphs: [
-          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own.",
+          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own. The Transportation page also shows a map from OpenStreetMap. When it loads, OpenStreetMap receives your IP address so it can send the map pictures; it does not set cookies. A ZIP code you type in the ride checker stays in your browser and is not sent anywhere.",
         ],
       },
       {

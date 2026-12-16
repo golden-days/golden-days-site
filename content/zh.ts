@@ -431,6 +431,21 @@ export const zh: Content = {
         ],
       },
     ],
+    rideArea: {
+      heading: "我們有到您的郵遞區號接送嗎？",
+      intro: "輸入您的郵遞區號 (ZIP)，看看是否在我們平常的接送路線上。地圖顯示我們接送的郵遞區號。",
+      inputLabel: "您的郵遞區號 (ZIP)",
+      button: "查詢",
+      invalid: "請輸入 5 位數的郵遞區號。",
+      found: "有。我們平常會到 {town} ({zip}) 接送。",
+      foundNext: "請打電話給我們安排接送：",
+      notFound: "{zip} 不在我們平常的路線上，但我們也許還是能幫忙。請打電話告訴我們您的地址，我們會幫您確認：",
+      mapLabel: "Golden Days 平常接送的郵遞區號地圖，以 West Sacramento 的中心為中心。",
+      mapCaption: "每個點是郵遞區號的中心，不是住家地址。地圖：OpenStreetMap。",
+      centerLabel: "Golden Days",
+      legendWestSac: "West Sacramento",
+      legendOther: "我們接送的其他地區",
+    },
     secondPhoto: {
       kind: "bus" as const,
       label: "照片位置 — Golden Days 巴士的輪椅升降台",
@@ -797,7 +812,7 @@ export const zh: Content = {
     },
     heading: "隱私權",
     lead: "本頁用簡單的話說明，本網站會如何處理您的資料。",
-    updated: "最後更新：2026 年 10 月",
+    updated: "最後更新：2026 年 12 月",
     sections: [
       {
         heading: "如果您傳送訊息給我們",
@@ -822,7 +837,7 @@ export const zh: Content = {
       {
         heading: "地圖與 cookie",
         paragraphs: [
-          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。",
+          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。交通接送頁面也會顯示 OpenStreetMap 的地圖。地圖載入時，OpenStreetMap 會取得您的 IP 位址以傳送地圖圖片，但不會設定 cookie。您在接送查詢中輸入的郵遞區號只會留在您的瀏覽器裡，不會傳送到任何地方。",
         ],
       },
       {

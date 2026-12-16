@@ -431,6 +431,7 @@ export const tl: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Placeholder ng larawan - wheelchair lift sa bus ng Golden Days",
