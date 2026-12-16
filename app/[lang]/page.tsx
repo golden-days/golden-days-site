@@ -35,6 +35,16 @@ export default async function HomePage() {
               <span>{t.contact.addressLines.join(", ")}</span>
               <span>{t.contact.hours}</span>
             </p>
+            <ul className="mt-4 flex list-none flex-wrap gap-2" aria-label={home.trust.text}>
+              {home.trustStrip.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border-2 border-gold-deep bg-white px-3 py-1 text-base font-semibold text-navy"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="relative mt-10 md:mt-0">
             <Sunburst className="pointer-events-none absolute bottom-full left-1/2 h-auto w-40 -translate-x-1/2 translate-y-2 opacity-60 md:w-72 md:translate-y-3" />
@@ -75,6 +85,14 @@ export default async function HomePage() {
             className="inline-flex min-h-12 items-center font-semibold text-navy underline decoration-2 underline-offset-4 hover:text-navy-dark"
           >
             {home.services.linkLabel}
+          </LocaleLink>
+        </p>
+        <p>
+          <LocaleLink
+            href={home.dayLink.href}
+            className="inline-flex min-h-12 items-center font-semibold text-navy underline decoration-2 underline-offset-4 hover:text-navy-dark"
+          >
+            {home.dayLink.label}
           </LocaleLink>
         </p>
       </Section>

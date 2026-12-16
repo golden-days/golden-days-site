@@ -183,6 +183,8 @@ export const ru: Content = {
       linkLabel: "Как работает покрытие Medi-Cal",
       linkHref: "/medi-cal",
     },
+    trustStrip: ["С 2003 года в West Sacramento", "Лицензия штата № 070000633", "Персонал говорит по-русски", "Доставка от двери до двери"],
+    dayLink: { label: "Посмотрите, как проходит день в Golden Days", href: "/services#day" },
     trust: {
       text: "Мы заботимся о семьях West Sacramento с 2003 года. Семейный бизнес с 2007 года.",
       licenseText: "Лицензия Департамента общественного здравоохранения Калифорнии. Номер лицензии 070000633.",

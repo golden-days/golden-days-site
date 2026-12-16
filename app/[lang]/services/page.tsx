@@ -42,7 +42,7 @@ export default async function ServicesPage() {
         </ul>
       </Section>
 
-      <Section background="cream">
+      <Section background="cream" id="day">
         <h2 className="text-2xl sm:text-3xl">{services.dayHeading}</h2>
         <ol className="mt-8 list-none border-t-2 border-gold-deep">
           {services.daySchedule.map((slot) => (

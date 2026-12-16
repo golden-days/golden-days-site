@@ -198,6 +198,8 @@ export const en = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: ["Serving West Sacramento since 2003", "State license 070000633", "Russian-speaking staff", "Door-to-door rides"],
+    dayLink: { label: "See what a day at Golden Days looks like", href: "/services#day" },
     trust: {
       text: "Serving West Sacramento families since 2003. Family owned since 2007.",
       licenseText: "Licensed by the California Department of Public Health. License number 070000633.",

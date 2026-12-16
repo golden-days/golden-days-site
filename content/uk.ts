@@ -183,6 +183,8 @@ export const uk: Content = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: en.home.trustStrip,
+    dayLink: en.home.dayLink,
     trust: {
       text: "Ми піклуємося про родини West Sacramento з 2003 року. Родинний бізнес з 2007 року.",
       licenseText: "Ліцензія Департаменту громадського здоров’я Каліфорнії. Номер ліцензії 070000633.",

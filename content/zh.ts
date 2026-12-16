@@ -185,6 +185,8 @@ export const zh: Content = {
       linkLabel: "Medi-Cal 如何支付",
       linkHref: "/medi-cal",
     },
+    trustStrip: ["自 2003 年起服務 West Sacramento", "州政府執照號碼 070000633", "員工會說俄語，並提供中文翻譯", "提供門到門接送"],
+    dayLink: { label: "看看在 Golden Days 的一天", href: "/services#day" },
     trust: {
       text: "自 2003 年起，我們一直照顧 West Sacramento 的家庭。自 2007 年起由家族經營。",
       licenseText: "持有加州公共衛生部核發的執照。執照號碼 070000633。",

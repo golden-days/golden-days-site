@@ -183,6 +183,8 @@ export const vi: Content = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: en.home.trustStrip,
+    dayLink: en.home.dayLink,
     trust: {
       text: "Phục vụ các gia đình West Sacramento từ năm 2003. Doanh nghiệp gia đình từ năm 2007.",
       licenseText: "Được Sở Y tế Công cộng California cấp phép. Số giấy phép 070000633.",
