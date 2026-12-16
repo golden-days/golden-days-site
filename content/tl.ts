@@ -377,6 +377,7 @@ export const tl: Content = {
       "Pamamasyal sa mga tindahan, palengke, at parke",
       "Pagdiriwang ng kaarawan",
     ],
+    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---
@@ -417,6 +418,7 @@ export const tl: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Sundo at hatid",

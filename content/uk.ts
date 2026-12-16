@@ -377,6 +377,7 @@ export const uk: Content = {
       "Виїзди до магазинів, на ринки та в парки",
       "Святкування днів народження",
     ],
+    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---
@@ -417,6 +418,7 @@ export const uk: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Посадка й висадка",

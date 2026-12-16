@@ -41,6 +41,16 @@ export default async function TransportationPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              {"secondList" in section && section.secondList ? (
+                <>
+                  <h3 className="mt-6 text-xl">{section.secondList.label}</h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-6 text-lg">
+                    {section.secondList.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
             </div>
           ) : null}
         </Section>

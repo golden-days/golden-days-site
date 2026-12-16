@@ -377,6 +377,7 @@ export const vi: Content = {
       "Đi chơi đến cửa hàng, chợ và công viên",
       "Mừng sinh nhật",
     ],
+    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---
@@ -417,6 +418,7 @@ export const vi: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Đón và đưa về",

@@ -377,6 +377,7 @@ export const es: Content = {
       "Salidas a tiendas, mercados y parques",
       "Celebraciones de cumpleaños",
     ],
+    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---
@@ -417,6 +418,7 @@ export const es: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Recogida y regreso",
