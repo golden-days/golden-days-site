@@ -377,7 +377,6 @@ export const vi: Content = {
       "Đi chơi đến cửa hàng, chợ và công viên",
       "Mừng sinh nhật",
     ],
-    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---

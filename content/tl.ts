@@ -377,7 +377,6 @@ export const tl: Content = {
       "Pamamasyal sa mga tindahan, palengke, at parke",
       "Pagdiriwang ng kaarawan",
     ],
-    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---

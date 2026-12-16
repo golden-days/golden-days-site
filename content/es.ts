@@ -377,7 +377,6 @@ export const es: Content = {
       "Salidas a tiendas, mercados y parques",
       "Celebraciones de cumpleaños",
     ],
-    thisMonth: en.services.thisMonth,
   },
 
   // ------------------------------------------------------ Transportation ---

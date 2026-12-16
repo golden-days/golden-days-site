@@ -69,24 +69,6 @@ export default async function ServicesPage() {
           ))}
         </ul>
 
-        <h3 id="this-month" className="mt-12 text-xl sm:text-2xl">
-          {services.thisMonth.heading}
-        </h3>
-        <p className="mt-3 max-w-3xl">{services.thisMonth.intro}</p>
-        <ul className="mt-6 grid max-w-4xl list-none gap-x-8 sm:grid-cols-2">
-          {services.thisMonth.days.map((entry) => (
-            <li
-              key={entry.date}
-              className="flex gap-4 border-b border-gold-deep py-3 text-lg"
-            >
-              <span className="w-28 shrink-0 font-semibold text-navy">
-                {entry.day}, {entry.date}
-              </span>
-              <span>{entry.text}</span>
-            </li>
-          ))}
-        </ul>
-
         <p className="mt-8">
           <LocaleLink
             href="/enrollment#faq"
