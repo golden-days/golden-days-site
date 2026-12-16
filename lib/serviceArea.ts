@@ -96,3 +96,57 @@ export function isCoreZip(entry: ServiceZip): boolean {
 export function findServiceZip(zip: string): ServiceZip | undefined {
   return serviceZips.find((entry) => entry.zip === zip);
 }
+
+/**
+ * Towns and neighborhoods people may type instead of a ZIP code. `zips` are
+ * the ZIPs the place covers (all must be in serviceZips). `aliases` are other
+ * spellings, including Russian and Chinese, matched without regard to case.
+ */
+export type ServicePlace = {
+  name: string;
+  aliases: string[];
+  zips: string[];
+};
+
+export const servicePlaces: ServicePlace[] = [
+  { name: "West Sacramento", aliases: ["W. Sacramento", "West Sac", "Вест Сакраменто", "Западный Сакраменто", "西沙加緬度"], zips: ["95691", "95605"] },
+  { name: "Bryte (West Sacramento)", aliases: ["Bryte", "Брайт"], zips: ["95605"] },
+  { name: "Broderick (West Sacramento)", aliases: ["Broderick", "Бродерик"], zips: ["95605"] },
+  { name: "Southport (West Sacramento)", aliases: ["Southport", "Саутпорт"], zips: ["95691"] },
+  {
+    name: "Sacramento",
+    aliases: ["Сакраменто", "沙加緬度", "沙加缅度", "萨克拉门托"],
+    zips: ["95811", "95814", "95815", "95816", "95817", "95818", "95819", "95820", "95821", "95822", "95823", "95824", "95825", "95826", "95827", "95828", "95831", "95832", "95833", "95834", "95835", "95838", "95841", "95842", "95864"],
+  },
+  { name: "Natomas (Sacramento)", aliases: ["Natomas", "North Natomas", "South Natomas", "Натомас"], zips: ["95833", "95834", "95835"] },
+  { name: "South Sacramento", aliases: ["South Sac", "Южный Сакраменто"], zips: ["95822", "95823", "95824", "95828", "95832"] },
+  { name: "Carmichael", aliases: ["Кармайкл"], zips: ["95608"] },
+  { name: "North Highlands", aliases: ["Норт Хайлендс"], zips: ["95660"] },
+  { name: "Rio Linda", aliases: ["Рио Линда"], zips: ["95673"] },
+  { name: "Antelope", aliases: ["Антилоуп", "Антелоуп"], zips: ["95843"] },
+  { name: "Rancho Cordova", aliases: ["Ранчо Кордова"], zips: ["95670", "95742"] },
+  { name: "Mather", aliases: ["Мэзер", "Мазер"], zips: ["95655"] },
+  { name: "Roseville", aliases: ["Розвилл", "Розвиль"], zips: ["95661", "95678", "95747"] },
+  { name: "Elk Grove", aliases: ["Элк Гроув", "Элк Гров"], zips: ["95624", "95757", "95758"] },
+];
+
+const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+
+/** Finds a town or neighborhood by its name or one of its aliases. */
+export function findServicePlace(query: string): ServicePlace | undefined {
+  const q = normalize(query);
+  if (!q) return undefined;
+  const names = (place: ServicePlace) => [place.name, ...place.aliases].map(normalize);
+  return (
+    servicePlaces.find((place) => names(place).includes(q)) ??
+    servicePlaces.find((place) => names(place).some((name) => name.startsWith(q) && q.length >= 3))
+  );
+}
+
+/** "Yes" when every ZIP of the place is a usual ZIP; "call to check" otherwise. */
+export function isCorePlace(place: ServicePlace): boolean {
+  return place.zips.every((zip) => {
+    const entry = findServiceZip(zip);
+    return entry ? isCoreZip(entry) : false;
+  });
+}

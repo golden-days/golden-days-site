@@ -3,7 +3,17 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { CircleMarker, Map as LeafletMap } from "leaflet";
-import { centerPosition, findServiceZip, isCoreZip, serviceZips, type ServiceZip } from "@/lib/serviceArea";
+import {
+  centerPosition,
+  findServicePlace,
+  findServiceZip,
+  isCorePlace,
+  isCoreZip,
+  servicePlaces,
+  serviceZips,
+  type ServicePlace,
+  type ServiceZip,
+} from "@/lib/serviceArea";
 
 export type RideAreaText = {
   heading: string;
@@ -14,6 +24,8 @@ export type RideAreaText = {
   found: string;
   foundNext: string;
   maybe: string;
+  foundTown: string;
+  maybeTown: string;
   notFound: string;
   mapLabel: string;
   mapCaption: string;
@@ -26,6 +38,7 @@ export type RideAreaText = {
 type Result =
   | { kind: "found"; entry: ServiceZip }
   | { kind: "maybe"; entry: ServiceZip }
+  | { kind: "town"; place: ServicePlace; core: boolean }
   | { kind: "notFound"; zip: string }
   | { kind: "invalid" }
   | null;
@@ -57,6 +70,7 @@ export default function RideAreaChecker({
   const markersRef = useRef<Map<string, CircleMarker>>(new Map());
   const inputId = useId();
   const resultId = useId();
+  const listId = useId();
 
   useEffect(() => {
     let cancelled = false;
@@ -120,22 +134,43 @@ export default function RideAreaChecker({
 
   function check(event: FormEvent) {
     event.preventDefault();
-    const cleaned = zip.trim();
-    if (!/^\d{5}$/.test(cleaned)) {
+    const typed = zip.trim();
+    const zipMatch = typed.match(/^(\d{5})\b/);
+    const map = mapRef.current;
+
+    if (zipMatch) {
+      const entry = findServiceZip(zipMatch[1]);
+      if (!entry) {
+        setResult({ kind: "notFound", zip: zipMatch[1] });
+        return;
+      }
+      setResult({ kind: isCoreZip(entry) ? "found" : "maybe", entry });
+      const marker = markersRef.current.get(entry.zip);
+      if (map && marker) {
+        map.setView([entry.lat, entry.lng], 12);
+        marker.openTooltip();
+      }
+      return;
+    }
+
+    if (!typed || /^\d+$/.test(typed)) {
       setResult({ kind: "invalid" });
       return;
     }
-    const entry = findServiceZip(cleaned);
-    if (!entry) {
-      setResult({ kind: "notFound", zip: cleaned });
+
+    const place = findServicePlace(typed);
+    if (!place) {
+      setResult({ kind: "notFound", zip: typed });
       return;
     }
-    setResult({ kind: isCoreZip(entry) ? "found" : "maybe", entry });
-    const map = mapRef.current;
-    const marker = markersRef.current.get(entry.zip);
-    if (map && marker) {
-      map.setView([entry.lat, entry.lng], 12);
-      marker.openTooltip();
+    setResult({ kind: "town", place, core: isCorePlace(place) });
+    const points = place.zips
+      .map((code) => findServiceZip(code))
+      .filter((entry): entry is ServiceZip => Boolean(entry))
+      .map((entry) => [entry.lat, entry.lng] as [number, number]);
+    if (map && points.length > 0) {
+      if (points.length === 1) map.setView(points[0], 12);
+      else map.fitBounds(points, { padding: [40, 40], maxZoom: 12 });
     }
   }
 
@@ -144,6 +179,8 @@ export default function RideAreaChecker({
       ? (result.kind === "found" ? text.found : text.maybe)
           .replace("{town}", result.entry.town)
           .replace("{zip}", result.entry.zip)
+      : result?.kind === "town"
+        ? (result.core ? text.foundTown : text.maybeTown).replace("{town}", result.place.name)
       : result?.kind === "notFound"
         ? text.notFound.replace("{zip}", result.zip)
         : result?.kind === "invalid"
@@ -168,14 +205,21 @@ export default function RideAreaChecker({
           </label>
           <input
             id={inputId}
-            inputMode="numeric"
-            autoComplete="postal-code"
-            maxLength={5}
+            list={listId}
+            autoComplete="off"
             value={zip}
-            onChange={(event) => setZip(event.target.value.replace(/\D/g, ""))}
+            onChange={(event) => setZip(event.target.value)}
             aria-describedby={result ? resultId : undefined}
-            className="mt-1 block min-h-12 w-full rounded-lg border-2 border-navy bg-white px-4 text-xl tracking-widest"
+            className="mt-1 block min-h-12 w-full rounded-lg border-2 border-navy bg-white px-4 text-xl"
           />
+          <datalist id={listId}>
+            {servicePlaces.map((place) => (
+              <option key={place.name} value={place.name} />
+            ))}
+            {serviceZips.map((entry) => (
+              <option key={entry.zip} value={`${entry.zip} ${entry.town}`} />
+            ))}
+          </datalist>
         </div>
         <button
           type="submit"
@@ -189,13 +233,15 @@ export default function RideAreaChecker({
         {message ? (
           <div
             className={`rounded-xl border-l-8 bg-white p-5 ${
-              result?.kind === "found" ? "border-gold-deep" : "border-navy"
+              result?.kind === "found" || (result?.kind === "town" && result.core) ? "border-gold-deep" : "border-navy"
             }`}
           >
             <p className="text-lg font-semibold">{message}</p>
             {result?.kind !== "invalid" ? (
               <p className="mt-2">
-                {result?.kind === "found" ? `${text.foundNext} ` : null}
+                {result?.kind === "found" || (result?.kind === "town" && result.core)
+                  ? `${text.foundNext} `
+                  : null}
                 <a
                   href={phoneHref}
                   className="inline-flex min-h-12 items-center font-semibold text-navy underline decoration-2 underline-offset-4"
