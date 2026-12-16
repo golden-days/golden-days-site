@@ -15,13 +15,11 @@ export type ServiceZip = {
   town: string;
   lat: number;
   lng: number;
-  /** West Sacramento ZIPs are shown in a different color on the map. */
-  westSac?: boolean;
 };
 
 export const serviceZips: ServiceZip[] = [
-  { zip: "95691", town: "West Sacramento", lat: 38.5673, lng: -121.5516, westSac: true },
-  { zip: "95605", town: "West Sacramento", lat: 38.5927, lng: -121.5325, westSac: true },
+  { zip: "95691", town: "West Sacramento", lat: 38.5673, lng: -121.5516 },
+  { zip: "95605", town: "West Sacramento", lat: 38.5927, lng: -121.5325 },
   { zip: "95811", town: "Sacramento", lat: 38.5762, lng: -121.488 },
   { zip: "95814", town: "Sacramento", lat: 38.5804, lng: -121.4922 },
   { zip: "95815", town: "Sacramento", lat: 38.6093, lng: -121.4443 },

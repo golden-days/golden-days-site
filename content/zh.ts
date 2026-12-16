@@ -444,7 +444,6 @@ export const zh: Content = {
       mapLabel: "Golden Days 平常接送的郵遞區號地圖，以 West Sacramento 的中心為中心。",
       mapCaption: "每個點是郵遞區號的中心，不是住家地址。地圖：OpenStreetMap。",
       centerLabel: "Golden Days",
-      legendWestSac: "West Sacramento",
       legendOther: "我們平常接送的地區",
       legendMaybe: "有時會到，請來電確認",
     },

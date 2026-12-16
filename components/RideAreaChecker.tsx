@@ -18,7 +18,6 @@ export type RideAreaText = {
   mapLabel: string;
   mapCaption: string;
   centerLabel: string;
-  legendWestSac: string;
   legendOther: string;
   legendMaybe: string;
 };
@@ -31,7 +30,6 @@ type Result =
   | null;
 
 const NAVY = "#30317e";
-const GOLD = "#e0b64a";
 
 /**
  * "Do you drive to my ZIP code?" box plus a map of the ZIP codes we usually
@@ -80,7 +78,7 @@ export default function RideAreaChecker({
           radius: 9,
           color: core ? "#ffffff" : NAVY,
           weight: core ? 2 : 3,
-          fillColor: entry.westSac ? GOLD : core ? NAVY : "#ffffff",
+          fillColor: core ? NAVY : "#ffffff",
           fillOpacity: 0.9,
         })
           .bindTooltip(`${entry.zip} · ${entry.town}`)
@@ -203,10 +201,6 @@ export default function RideAreaChecker({
           className="h-96 w-full overflow-hidden rounded-xl border-4 border-gold-deep bg-cream"
         />
         <figcaption className="mt-3 text-base">
-          <span className="mr-4 inline-flex items-center gap-2">
-            <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full" style={{ background: GOLD }} />
-            {text.legendWestSac}
-          </span>
           <span className="mr-4 inline-flex items-center gap-2">
             <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full" style={{ background: NAVY }} />
             {text.legendOther}
