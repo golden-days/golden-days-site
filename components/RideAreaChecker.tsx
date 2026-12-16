@@ -18,6 +18,7 @@ export type RideAreaText = {
   mapLabel: string;
   mapCaption: string;
   centerLabel: string;
+  legendCenter: string;
   legendOther: string;
   legendMaybe: string;
 };
@@ -30,6 +31,7 @@ type Result =
   | null;
 
 const NAVY = "#30317e";
+const GOLD = "#e0b64a";
 
 /**
  * "Do you drive to my ZIP code?" box plus a map of the ZIP codes we usually
@@ -90,14 +92,18 @@ export default function RideAreaChecker({
         bounds.extend([entry.lat, entry.lng]);
       }
 
-      L.circleMarker([centerPosition.lat, centerPosition.lng], {
-        radius: 13,
-        color: NAVY,
-        weight: 4,
-        fillColor: "#ffffff",
-        fillOpacity: 1,
+      // The center gets a gold star pin so it can't be mistaken for a ZIP dot.
+      L.marker([centerPosition.lat, centerPosition.lng], {
+        icon: L.divIcon({
+          className: "",
+          html: `<div style="width:34px;height:34px;border-radius:9999px;background:${GOLD};border:3px solid ${NAVY};display:flex;align-items:center;justify-content:center;color:${NAVY};font-size:20px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.35)">&#9733;</div>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17],
+        }),
+        zIndexOffset: 1000,
+        keyboard: false,
       })
-        .bindTooltip(text.centerLabel, { permanent: true, direction: "top", offset: [0, -12] })
+        .bindTooltip(text.centerLabel, { permanent: true, direction: "top", offset: [0, -16] })
         .addTo(map);
 
       map.fitBounds(bounds.pad(0.05));
@@ -210,6 +216,16 @@ export default function RideAreaChecker({
           className="h-96 w-full overflow-hidden rounded-xl border-4 border-gold-deep bg-cream"
         />
         <figcaption className="mt-3 text-base">
+          <span className="mr-4 inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full border-2 text-xs leading-none"
+              style={{ background: GOLD, borderColor: NAVY, color: NAVY }}
+            >
+              &#9733;
+            </span>
+            {text.legendCenter}
+          </span>
           <span className="mr-4 inline-flex items-center gap-2">
             <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full" style={{ background: NAVY }} />
             {text.legendOther}

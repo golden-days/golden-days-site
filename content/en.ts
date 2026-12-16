@@ -488,6 +488,7 @@ export const en = {
       mapLabel: "Map of the ZIP codes Golden Days usually drives to, around the center in West Sacramento.",
       mapCaption: "Each dot is the middle of a ZIP code, not a home address. Map: OpenStreetMap.",
       centerLabel: "Golden Days",
+      legendCenter: "Golden Days (the center)",
       legendOther: "Areas we usually drive to",
       legendMaybe: "Sometimes, call to check",
     },

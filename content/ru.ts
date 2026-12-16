@@ -473,6 +473,7 @@ export const ru: Content = {
       mapLabel: "Карта почтовых индексов, куда обычно ездит Golden Days, вокруг центра в West Sacramento.",
       mapCaption: "Каждая точка — центр почтового индекса, а не адрес дома. Карта: OpenStreetMap.",
       centerLabel: "Golden Days",
+      legendCenter: "Golden Days (наш центр)",
       legendOther: "Районы, куда мы обычно ездим",
       legendMaybe: "Иногда — позвоните, чтобы уточнить",
     },
