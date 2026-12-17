@@ -31,7 +31,7 @@ export const zh: Content = {
     addressOneLine: "1215 Merkley Ave, West Sacramento, CA 95691",
     hoursLabel: "開放時間",
     hours: "中心開放時間：星期一至星期五，上午 8:00 至下午 4:00",
-    enrollHours: "報名及參觀：請於上午 8:00 至下午 3:00 致電",
+    enrollHours: "報名及參觀：請於上午 8:00 至下午 4:00 致電",
     programHours: "活動時間：星期一至星期五，上午 8:30 至下午 2:00",
     hoursNote:
       "星期六和星期日休息。感恩節、聖誕節（12 月 25 日）、元旦（1 月 1 日）和美國獨立紀念日（7 月 4 日）也休息。",
@@ -185,6 +185,8 @@ export const zh: Content = {
       linkLabel: "Medi-Cal 如何支付",
       linkHref: "/medi-cal",
     },
+    trustStrip: ["自 2003 年起服務 West Sacramento", "州政府執照號碼 070000633", "員工會說俄語，並提供中文翻譯", "提供門到門接送"],
+    dayLink: { label: "看看在 Golden Days 的一天", href: "/services#day" },
     trust: {
       text: "自 2003 年起，我們一直照顧 West Sacramento 的家庭。自 2007 年起由家族經營。",
       licenseText: "持有加州公共衛生部核發的執照。執照號碼 070000633。",
@@ -367,7 +369,7 @@ export const zh: Content = {
       { time: "中午 12:00", text: "訪客與特邀講者／音樂／個別物理治療" },
       { time: "下午 12:30", text: "手工藝／個別職能治療" },
       { time: "下午 1:00", text: "午餐" },
-      { time: "下午 1:30", text: "送回家" },
+      { time: "下午 1:30", text: "電影 / 討論；第一批接送車出發送回家" },
     ],
     rotatingHeading: "輪流舉行的活動",
     rotatingIntro: "活動在一週內輪流舉行。賓果每週進行好幾次，我們也會外出到當地商店、市場和公園。",
@@ -382,9 +384,9 @@ export const zh: Content = {
   // ------------------------------------------------------ Transportation ---
   transportation: {
     meta: {
-      title: "到府交通接送",
+      title: "到府交通接送：West Sacramento 和沙加緬度",
       description:
-        "Golden Days（West Sacramento）的接送服務，包括可載輪椅的車輛。",
+        "Golden Days 到 West Sacramento 和沙加緬度的家中接送參加者，包括 Natomas、South Sacramento、Carmichael 和 North Highlands。巴士可載輪椅。輸入郵遞區號查詢。",
     },
     heading: "交通接送",
     lead: "前往中心不應該是件難事。Golden Days 為有需要的人安排往返活動的接送。",
@@ -400,20 +402,21 @@ export const zh: Content = {
       {
         heading: "服務範圍",
         paragraphs: [
-          "我們提供 West Sacramento 及附近地區的接送。",
+          "我們提供 West Sacramento 及沙加緬度許多地區的接送。",
           "此範圍以外的部分地址也可能可以接送，要看日期和路線。如果您的地區不在名單上，請打電話告訴我們地址，我們會幫您確認。",
         ],
         list: {
           label: "我們通常服務的地區：",
           items: [
             "West Sacramento（包括 Bryte、Broderick 和 Southport）",
-            "沙加緬度（包括 Natomas 和靠河地區）",
-            "Rancho Cordova 和 Mather",
+            "沙加緬度（包括 Natomas 和 South Sacramento）",
             "Carmichael",
-            "North Highlands、Antelope 和 Rio Linda",
-            "Roseville",
-            "Elk Grove",
+            "North Highlands 和 Rio Linda",
           ],
+        },
+        secondList: {
+          label: "有時會到，要看當天的路線（請來電確認）：",
+          items: ["Antelope", "Rancho Cordova 和 Mather", "Roseville", "Elk Grove"],
         },
       },
       {
@@ -429,6 +432,25 @@ export const zh: Content = {
         ],
       },
     ],
+    rideArea: {
+      heading: "我們有到您的地區接送嗎？",
+      intro: "輸入您的郵遞區號 (ZIP) 或城市，看看是否在我們平常的接送路線上。地圖顯示我們接送的郵遞區號。",
+      inputLabel: "您的郵遞區號 (ZIP) 或城市",
+      button: "查詢",
+      invalid: "請輸入 5 位數的郵遞區號或城市名稱。",
+      found: "有。我們平常會到 {town} ({zip}) 接送。",
+      foundNext: "請打電話給我們安排接送：",
+      maybe: "我們有時會到 {town} ({zip}) 接送，要看當天的路線，請打電話給我們確認：",
+      foundTown: "有。我們平常會到 {town} 接送。",
+      maybeTown: "我們有時會到 {town} 接送，要看當天的路線，請打電話給我們確認：",
+      notFound: "「{zip}」不在我們平常的路線上，但我們也許還是能幫忙。請打電話告訴我們您的地址，我們會幫您確認：",
+      mapLabel: "Golden Days 平常接送的郵遞區號地圖，以 West Sacramento 的中心為中心。",
+      mapCaption: "每個點是郵遞區號的中心，不是住家地址。地圖：OpenStreetMap。",
+      centerLabel: "Golden Days",
+      legendCenter: "Golden Days（中心）",
+      legendOther: "我們平常接送的地區",
+      legendMaybe: "有時會到，請來電確認",
+    },
     secondPhoto: {
       kind: "bus" as const,
       label: "照片位置 — Golden Days 巴士的輪椅升降台",
@@ -446,9 +468,9 @@ export const zh: Content = {
   // ------------------------------------------------------------ Medi-Cal ---
   coverage: {
     meta: {
-      title: "Medi-Cal 是否支付成人日間健康護理 (CBAS)？",
+      title: "CBAS 與 Medi-Cal：誰符合成人日間健康護理資格",
       description:
-        "是的，透過 Medi-Cal 健康保險計劃支付。了解 Golden Days 在 Yolo 縣和沙加緬度縣接受哪些計劃、誰符合 CBAS 資格、費用以及如何開始。",
+        "什麼是 CBAS，以及 Medi-Cal 如何支付成人日間健康護理。了解 Golden Days 在 Yolo 縣和沙加緬度縣接受哪些計劃、誰符合 CBAS 資格、費用以及如何開始。",
     },
     heading: "Medi-Cal 是否支付成人日間健康護理？",
     lead: "通常會。成人日間健康護理是 Medi-Cal 的一項福利，稱為 CBAS（社區成人服務），由您的 Medi-Cal 健康保險計劃支付。以下說明 Golden Days 的做法。",
@@ -698,7 +720,7 @@ export const zh: Content = {
       },
       {
         text: "這個人是否住在 West Sacramento 或我們服務的附近地區？",
-        help: "我們服務 West Sacramento 及附近地區，包括 Sacramento、Natomas、Elk Grove、Carmichael、Rancho Cordova 和 Antelope。如果您不確定，請選擇「不確定」，我們會幫您確認。",
+        help: "我們通常服務 West Sacramento、Sacramento（包括 Natomas）、Carmichael、North Highlands 和 Rio Linda。較遠的地區，例如 Elk Grove、Roseville、Rancho Cordova 或 Antelope，要看當天的路線。如果您不確定，請選擇「不確定」，我們會幫您確認。",
       },
       {
         text: "這個人白天能參加團體活動，而不需要一對一的協助嗎？",
@@ -795,7 +817,7 @@ export const zh: Content = {
     },
     heading: "隱私權",
     lead: "本頁用簡單的話說明，本網站會如何處理您的資料。",
-    updated: "最後更新：2026 年 10 月",
+    updated: "最後更新：2026 年 12 月",
     sections: [
       {
         heading: "如果您傳送訊息給我們",
@@ -820,7 +842,7 @@ export const zh: Content = {
       {
         heading: "地圖與 cookie",
         paragraphs: [
-          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。",
+          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。首頁和交通接送頁面也會顯示 OpenStreetMap 的地圖。地圖載入時，OpenStreetMap 會取得您的 IP 位址以傳送地圖圖片，但不會設定 cookie。您在接送查詢中輸入的郵遞區號只會留在您的瀏覽器裡，不會傳送到任何地方。",
         ],
       },
       {

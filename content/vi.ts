@@ -183,6 +183,8 @@ export const vi: Content = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: en.home.trustStrip,
+    dayLink: en.home.dayLink,
     trust: {
       text: "Phục vụ các gia đình West Sacramento từ năm 2003. Doanh nghiệp gia đình từ năm 2007.",
       licenseText: "Được Sở Y tế Công cộng California cấp phép. Số giấy phép 070000633.",
@@ -415,6 +417,7 @@ export const vi: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Đón và đưa về",
@@ -429,6 +432,7 @@ export const vi: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Chỗ dành cho ảnh - bệ nâng xe lăn trên xe buýt Golden Days",

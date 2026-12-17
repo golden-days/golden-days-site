@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import LocaleLink from "@/components/LocaleLink";
 import CallToAction from "@/components/CallToAction";
 import PageHero from "@/components/PageHero";
+import RideAreaChecker from "@/components/RideAreaChecker";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import Section from "@/components/Section";
 import { getContent } from "@/lib/content-server";
@@ -23,7 +25,8 @@ export default async function TransportationPage() {
       </Section>
 
       {page.sections.map((section, index) => (
-        <Section key={section.heading} background={index % 2 === 0 ? "cream" : "white"}>
+        <Fragment key={section.heading}>
+        <Section background={index === 0 || index % 2 === 1 ? "cream" : "white"}>
           <h2 className="text-2xl sm:text-3xl">{section.heading}</h2>
           <div className="mt-4 max-w-3xl space-y-4">
             {section.paragraphs.map((paragraph) => (
@@ -38,9 +41,29 @@ export default async function TransportationPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              {"secondList" in section && section.secondList ? (
+                <>
+                  <h3 className="mt-6 text-xl">{section.secondList.label}</h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-6 text-lg">
+                    {section.secondList.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
             </div>
           ) : null}
         </Section>
+        {index === 0 ? (
+          <Section id="zip">
+            <RideAreaChecker
+              text={page.rideArea}
+              phoneDisplay={t.contact.phoneDisplay}
+              phoneHref={t.contact.phoneHref}
+            />
+          </Section>
+        ) : null}
+        </Fragment>
       ))}
 
       <Section>

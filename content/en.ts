@@ -45,7 +45,7 @@ export const en = {
     addressOneLine: "1215 Merkley Ave, West Sacramento, CA 95691",
     hoursLabel: "Hours",
     hours: "Facility hours: Monday to Friday, 8:00 AM to 4:00 PM",
-    enrollHours: "Enrollment and tours: please call 8:00 AM to 3:00 PM",
+    enrollHours: "Enrollment and tours: please call 8:00 AM to 4:00 PM",
     programHours: "Program hours for participants: Monday to Friday, 8:30 AM to 2:00 PM",
     hoursNote: "Closed Saturday and Sunday. Also closed on Thanksgiving, Christmas Day, New Year's Day, and the Fourth of July.",
     mapTitle: "Map showing the Golden Days Adult Day Health Care location",
@@ -198,6 +198,8 @@ export const en = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: ["Serving West Sacramento since 2003", "State license 070000633", "Russian-speaking staff", "Door-to-door rides"],
+    dayLink: { label: "See what a day at Golden Days looks like", href: "/services#day" },
     trust: {
       text: "Serving West Sacramento families since 2003. Family owned since 2007.",
       licenseText: "Licensed by the California Department of Public Health. License number 070000633.",
@@ -380,7 +382,7 @@ export const en = {
       { time: "12:00 PM", text: "Guests and Speakers / Music / Individual Physical Therapy" },
       { time: "12:30 PM", text: "Crafts / Individual Occupational Therapy" },
       { time: "1:00 PM", text: "Lunch" },
-      { time: "1:30 PM", text: "Rides home" },
+      { time: "1:30 PM", text: "Movie / Discussion; first rides home leave" },
     ],
     rotatingHeading: "Rotating activities",
     rotatingIntro: "Activities rotate through the week. Bingo happens several times a week, and we go on outings to local stores, markets, and parks.",
@@ -395,9 +397,9 @@ export const en = {
   // ------------------------------------------------------ Transportation ---
   transportation: {
     meta: {
-      title: "Door-to-Door Rides",
+      title: "Door-to-Door Rides from West Sacramento and Sacramento",
       description:
-        "Rides to Golden Days in West Sacramento, including wheelchair accessible vehicles.",
+        "Golden Days picks up participants at home in West Sacramento and Sacramento, including Natomas, South Sacramento, Carmichael and North Highlands. Wheelchair accessible buses. Check your ZIP code.",
     },
     heading: "Transportation",
     lead: "Getting to the center should not be the hard part. Golden Days offers rides to and from the program for people who need them.",
@@ -413,20 +415,21 @@ export const en = {
       {
         heading: "Service area",
         paragraphs: [
-          "We provide rides in West Sacramento and nearby neighborhoods.",
+          "We provide rides in West Sacramento and in many parts of Sacramento.",
           "Some addresses outside that area may still work depending on the day and the route. If your area is not listed, call us with your address and we will check.",
         ],
         list: {
           label: "Areas we usually serve:",
           items: [
             "West Sacramento, including Bryte, Broderick and Southport",
-            "Sacramento, including Natomas and areas near the river",
-            "Rancho Cordova and Mather",
+            "Sacramento, including Natomas and South Sacramento",
             "Carmichael",
-            "North Highlands, Antelope and Rio Linda",
-            "Roseville",
-            "Elk Grove",
+            "North Highlands and Rio Linda",
           ],
+        },
+        secondList: {
+          label: "Sometimes, depending on the day's route (please call to check):",
+          items: ["Antelope", "Rancho Cordova and Mather", "Roseville", "Elk Grove"],
         },
       },
       {
@@ -442,6 +445,25 @@ export const en = {
         ],
       },
     ],
+    rideArea: {
+      heading: "Do we drive to your area?",
+      intro: "Type your ZIP code or city to see if it is on our usual routes. The map shows the ZIP codes we drive to.",
+      inputLabel: "Your ZIP code or city",
+      button: "Check",
+      invalid: "Please enter a 5-digit ZIP code or the name of your city.",
+      found: "Yes. We usually drive to {town} ({zip}).",
+      foundNext: "Call us to set up rides:",
+      maybe: "We sometimes drive to {town} ({zip}). It depends on the day's route, so please call us to check:",
+      foundTown: "Yes. We usually drive to {town}.",
+      maybeTown: "We sometimes drive to {town}. It depends on the day's route, so please call us to check:",
+      notFound: "{zip} is not on our usual routes, but we may still be able to help. Call us with your address and we will check:",
+      mapLabel: "Map of the ZIP codes Golden Days usually drives to, around the center in West Sacramento.",
+      mapCaption: "Each dot is the middle of a ZIP code, not a home address. Map: OpenStreetMap.",
+      centerLabel: "Golden Days",
+      legendCenter: "Golden Days (the center)",
+      legendOther: "Areas we usually drive to",
+      legendMaybe: "Sometimes, call to check",
+    },
     secondPhoto: {
       kind: "bus" as const,
       label: "Photo placeholder - wheelchair lift on a Golden Days bus",
@@ -459,9 +481,9 @@ export const en = {
   // ------------------------------------------------------------ Medi-Cal ---
   coverage: {
     meta: {
-      title: "Does Medi-Cal Cover Adult Day Health Care (CBAS)?",
+      title: "CBAS and Medi-Cal: Who Qualifies for Adult Day Health Care",
       description:
-        "Yes, through Medi-Cal health plans. Which plans Golden Days accepts in Yolo and Sacramento counties, who qualifies for CBAS, what it costs, and how to start.",
+        "What CBAS is and how Medi-Cal pays for adult day health care. Which plans Golden Days accepts in Yolo and Sacramento counties, who qualifies for CBAS, what it costs, and how to start.",
     },
     heading: "Does Medi-Cal cover adult day health care?",
     lead: "Usually, yes. Adult day health care is a Medi-Cal benefit called CBAS (Community-Based Adult Services). It is paid through your Medi-Cal health plan. Here is how it works at Golden Days.",
@@ -711,7 +733,7 @@ export const en = {
       },
       {
         text: "Do they live in West Sacramento or a nearby area we serve?",
-        help: "We serve West Sacramento and nearby areas, including Sacramento, Natomas, Elk Grove, Carmichael, Rancho Cordova, and Antelope. If you are not sure, choose Not sure and we will check.",
+        help: "We usually serve West Sacramento, Sacramento (including Natomas), Carmichael, North Highlands and Rio Linda. Farther areas such as Elk Grove, Roseville, Rancho Cordova or Antelope depend on the day's route. If you are not sure, choose Not sure and we will check.",
       },
       {
         text: "Can they take part in group activities during the day without needing one-on-one help?",
@@ -812,7 +834,7 @@ export const en = {
     },
     heading: "Privacy",
     lead: "This page explains in plain words what this website does with your information.",
-    updated: "Last updated: October 2026",
+    updated: "Last updated: December 2026",
     sections: [
       {
         heading: "If you send us a message",
@@ -837,7 +859,7 @@ export const en = {
       {
         heading: "Maps and cookies",
         paragraphs: [
-          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own.",
+          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own. The home page and the Transportation page also show a map from OpenStreetMap. When it loads, OpenStreetMap receives your IP address so it can send the map pictures; it does not set cookies. A ZIP code you type in the ride checker stays in your browser and is not sent anywhere.",
         ],
       },
       {

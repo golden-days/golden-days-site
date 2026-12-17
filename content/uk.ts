@@ -183,6 +183,8 @@ export const uk: Content = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: en.home.trustStrip,
+    dayLink: en.home.dayLink,
     trust: {
       text: "Ми піклуємося про родини West Sacramento з 2003 року. Родинний бізнес з 2007 року.",
       licenseText: "Ліцензія Департаменту громадського здоров’я Каліфорнії. Номер ліцензії 070000633.",
@@ -415,6 +417,7 @@ export const uk: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Посадка й висадка",
@@ -429,6 +432,7 @@ export const uk: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Місце для фото — підйомник для інвалідного візка в автобусі Golden Days",

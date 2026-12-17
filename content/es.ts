@@ -183,6 +183,8 @@ export const es: Content = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: en.home.trustStrip,
+    dayLink: en.home.dayLink,
     trust: {
       text: "Al servicio de las familias de West Sacramento desde 2003. Negocio familiar desde 2007.",
       licenseText: "Con licencia del Departamento de Salud Pública de California. Número de licencia 070000633.",
@@ -415,6 +417,7 @@ export const es: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Recogida y regreso",
@@ -429,6 +432,7 @@ export const es: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Espacio para foto - elevador para silla de ruedas en un autobús de Golden Days",

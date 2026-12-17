@@ -183,6 +183,8 @@ export const tl: Content = {
       linkLabel: "How Medi-Cal coverage works",
       linkHref: "/medi-cal",
     },
+    trustStrip: en.home.trustStrip,
+    dayLink: en.home.dayLink,
     trust: {
       text: "Naglilingkod sa mga pamilya sa West Sacramento mula pa noong 2003. Negosyong pag-aari ng pamilya mula noong 2007.",
       licenseText: "May lisensya mula sa California Department of Public Health. Numero ng lisensya 070000633.",
@@ -415,6 +417,7 @@ export const tl: Content = {
             "Rancho Cordova",
           ],
         },
+        secondList: en.transportation.sections[0].secondList!,
       },
       {
         heading: "Sundo at hatid",
@@ -429,6 +432,7 @@ export const tl: Content = {
         ],
       },
     ],
+    rideArea: en.transportation.rideArea,
     secondPhoto: {
       kind: "bus" as const,
       label: "Placeholder ng larawan - wheelchair lift sa bus ng Golden Days",
