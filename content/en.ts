@@ -397,9 +397,9 @@ export const en = {
   // ------------------------------------------------------ Transportation ---
   transportation: {
     meta: {
-      title: "Door-to-Door Rides",
+      title: "Door-to-Door Rides from West Sacramento and Sacramento",
       description:
-        "Rides to Golden Days in West Sacramento, including wheelchair accessible vehicles.",
+        "Golden Days picks up participants at home in West Sacramento and Sacramento, including Natomas, South Sacramento, Carmichael and North Highlands. Wheelchair accessible buses. Check your ZIP code.",
     },
     heading: "Transportation",
     lead: "Getting to the center should not be the hard part. Golden Days offers rides to and from the program for people who need them.",
@@ -415,7 +415,7 @@ export const en = {
       {
         heading: "Service area",
         paragraphs: [
-          "We provide rides in West Sacramento and nearby neighborhoods.",
+          "We provide rides in West Sacramento and in many parts of Sacramento.",
           "Some addresses outside that area may still work depending on the day and the route. If your area is not listed, call us with your address and we will check.",
         ],
         list: {
@@ -481,9 +481,9 @@ export const en = {
   // ------------------------------------------------------------ Medi-Cal ---
   coverage: {
     meta: {
-      title: "Does Medi-Cal Cover Adult Day Health Care (CBAS)?",
+      title: "CBAS and Medi-Cal: Who Qualifies for Adult Day Health Care",
       description:
-        "Yes, through Medi-Cal health plans. Which plans Golden Days accepts in Yolo and Sacramento counties, who qualifies for CBAS, what it costs, and how to start.",
+        "What CBAS is and how Medi-Cal pays for adult day health care. Which plans Golden Days accepts in Yolo and Sacramento counties, who qualifies for CBAS, what it costs, and how to start.",
     },
     heading: "Does Medi-Cal cover adult day health care?",
     lead: "Usually, yes. Adult day health care is a Medi-Cal benefit called CBAS (Community-Based Adult Services). It is paid through your Medi-Cal health plan. Here is how it works at Golden Days.",

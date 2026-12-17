@@ -384,9 +384,9 @@ export const zh: Content = {
   // ------------------------------------------------------ Transportation ---
   transportation: {
     meta: {
-      title: "到府交通接送",
+      title: "到府交通接送：West Sacramento 和沙加緬度",
       description:
-        "Golden Days（West Sacramento）的接送服務，包括可載輪椅的車輛。",
+        "Golden Days 到 West Sacramento 和沙加緬度的家中接送參加者，包括 Natomas、South Sacramento、Carmichael 和 North Highlands。巴士可載輪椅。輸入郵遞區號查詢。",
     },
     heading: "交通接送",
     lead: "前往中心不應該是件難事。Golden Days 為有需要的人安排往返活動的接送。",
@@ -402,7 +402,7 @@ export const zh: Content = {
       {
         heading: "服務範圍",
         paragraphs: [
-          "我們提供 West Sacramento 及附近地區的接送。",
+          "我們提供 West Sacramento 及沙加緬度許多地區的接送。",
           "此範圍以外的部分地址也可能可以接送，要看日期和路線。如果您的地區不在名單上，請打電話告訴我們地址，我們會幫您確認。",
         ],
         list: {
@@ -468,9 +468,9 @@ export const zh: Content = {
   // ------------------------------------------------------------ Medi-Cal ---
   coverage: {
     meta: {
-      title: "Medi-Cal 是否支付成人日間健康護理 (CBAS)？",
+      title: "CBAS 與 Medi-Cal：誰符合成人日間健康護理資格",
       description:
-        "是的，透過 Medi-Cal 健康保險計劃支付。了解 Golden Days 在 Yolo 縣和沙加緬度縣接受哪些計劃、誰符合 CBAS 資格、費用以及如何開始。",
+        "什麼是 CBAS，以及 Medi-Cal 如何支付成人日間健康護理。了解 Golden Days 在 Yolo 縣和沙加緬度縣接受哪些計劃、誰符合 CBAS 資格、費用以及如何開始。",
     },
     heading: "Medi-Cal 是否支付成人日間健康護理？",
     lead: "通常會。成人日間健康護理是 Medi-Cal 的一項福利，稱為 CBAS（社區成人服務），由您的 Medi-Cal 健康保險計劃支付。以下說明 Golden Days 的做法。",
