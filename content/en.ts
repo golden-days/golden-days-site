@@ -803,6 +803,7 @@ export const en = {
         label: "How can we help? (optional)",
         placeholder: "Tell us a little about who the care is for.",
       },
+      language: { label: "Language to call you in", default: "English", options: ["English", "Русский", "中文"] },
       honeypot: { label: "Leave this field empty" },
     },
     required: "Required",
@@ -840,7 +841,7 @@ export const en = {
         heading: "If you send us a message",
         paragraphs: [
           "The contact form asks for your name and phone number. Your email address and message are optional. We use what you send only to reply to you. We do not sell it.",
-          "Messages are delivered to our center's email by Formspree, a service that handles website forms.",
+          "Messages are delivered to our center's email by Formspree, a service that handles website forms. The message also says which language you chose and whether you came to the site from a Google ad.",
           "Please do not put health or medical information in the form. Call us instead.",
         ],
       },
@@ -854,12 +855,13 @@ export const en = {
         heading: "Visitor counts",
         paragraphs: [
           "We use Vercel Analytics to count visits. It records which pages were viewed, the country, the type of device and browser, and which website sent the visitor. It does not use cookies, does not show ads, and does not follow you to other websites. We also use Vercel Speed Insights, which measures how fast pages load on visitors' devices. It does not use cookies either.",
+          "When we run ads on Google, the site also loads the Google Ads tag. It may set cookies so Google can tell us how many people who clicked an ad then called us or sent the form. It sends only that a call or message happened, never your name, phone number or message. We do not use it to show you ads on other websites.",
         ],
       },
       {
         heading: "Maps and cookies",
         paragraphs: [
-          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. This website does not set any other cookies of its own. The home page and the Transportation page also show a map from OpenStreetMap. When it loads, OpenStreetMap receives your IP address so it can send the map pictures; it does not set cookies. A ZIP code you type in the ride checker stays in your browser and is not sent anywhere.",
+          "The home page and the contact page show a Google Map. When the map loads, Google may receive your IP address and may set cookies, under Google's own privacy policy. Apart from the Google Ads tag described above, this website does not set any other cookies of its own. The home page and the Transportation page also show a map from OpenStreetMap. When it loads, OpenStreetMap receives your IP address so it can send the map pictures; it does not set cookies. A ZIP code you type in the ride checker stays in your browser and is not sent anywhere.",
         ],
       },
       {

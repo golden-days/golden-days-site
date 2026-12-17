@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useT } from "./LocaleProvider";
+import { cameFrom, trackLead } from "@/lib/track";
 
 const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
@@ -69,6 +70,8 @@ export default function ContactForm({
       return;
     }
 
+    data.set("came_from", cameFrom());
+
     setStatus("sending");
     try {
       const response = await fetch(endpoint, {
@@ -78,6 +81,7 @@ export default function ContactForm({
       });
       if (!response.ok) throw new Error("Request failed");
       form.reset();
+      trackLead("form");
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -166,6 +170,19 @@ export default function ContactForm({
           placeholder={t.form.fields.email.placeholder}
           autoComplete="email"
         />
+
+        <div className="mt-5">
+          <label htmlFor="language" className="block font-semibold text-navy">
+            {t.form.fields.language.label}
+          </label>
+          <select id="language" name="language" defaultValue={t.form.fields.language.default} className={fieldClasses}>
+            {t.form.fields.language.options.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div className="mt-5">
           <label htmlFor="message" className="block font-semibold text-navy">
