@@ -653,6 +653,7 @@ export const tl: Content = {
         label: "Paano kami makatutulong? (opsyonal)",
         placeholder: "Ikuwento sa amin kung para kanino ang pangangalaga.",
       },
+      language: { label: "Language to call you in", default: "English", options: ["English", "Русский", "中文"] },
       honeypot: { label: "Iwanang blangko ang field na ito" },
     },
     required: "Kailangan",

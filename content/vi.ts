@@ -653,6 +653,7 @@ export const vi: Content = {
         label: "Chúng tôi có thể giúp gì? (không bắt buộc)",
         placeholder: "Hãy cho chúng tôi biết đôi điều về người cần được chăm sóc.",
       },
+      language: { label: "Language to call you in", default: "English", options: ["English", "Русский", "中文"] },
       honeypot: { label: "Để trống ô này" },
     },
     required: "Bắt buộc",

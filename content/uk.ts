@@ -653,6 +653,7 @@ export const uk: Content = {
         label: "Чим ми можемо допомогти? (необов’язково)",
         placeholder: "Розкажіть трохи про того, для кого потрібен догляд.",
       },
+      language: { label: "Language to call you in", default: "English", options: ["English", "Русский", "中文"] },
       honeypot: { label: "Залиште це поле порожнім" },
     },
     required: "Обов’язково",

@@ -790,6 +790,7 @@ export const zh: Content = {
         label: "我們可以怎樣幫助您？（選填）",
         placeholder: "簡單告訴我們需要照顧的人的情況。",
       },
+      language: { label: "希望我們用哪種語言致電", default: "中文", options: ["English", "Русский", "中文"] },
       honeypot: { label: "請將此欄位留空" },
     },
     required: "必填",
@@ -823,7 +824,7 @@ export const zh: Content = {
         heading: "如果您傳送訊息給我們",
         paragraphs: [
           "聯絡表格需要填寫您的姓名和電話號碼。電子郵件地址和訊息內容可填可不填。我們只會用您提供的資料回覆您，不會出售。",
-          "訊息由 Formspree 傳送到我們中心的電子郵件。Formspree 是處理網站表格的服務。",
+          "訊息由 Formspree 傳送到我們中心的電子郵件。Formspree 是處理網站表格的服務。訊息中也會註明您選擇的語言，以及您是否從 Google 廣告進入本網站。",
           "請不要在表格中填寫健康或醫療資料。請改為打電話給我們。",
         ],
       },
@@ -837,12 +838,13 @@ export const zh: Content = {
         heading: "訪客人數統計",
         paragraphs: [
           "我們使用 Vercel Analytics 來統計訪問次數。它會記錄瀏覽了哪些頁面、訪客所在的國家、裝置和瀏覽器的類型，以及訪客是從哪個網站過來的。它不使用 cookie，不顯示廣告，也不會跟著您到其他網站。我們也使用 Vercel Speed Insights 來測量網頁在訪客裝置上的載入速度，它同樣不使用 cookie。",
+          "當我們在 Google 上刊登廣告時，網站也會載入 Google Ads 標記。它可能會設定 cookie，讓 Google 告訴我們有多少人點擊廣告後打電話給我們或送出表格。它只傳送「有來電或留言」這件事，絕不傳送您的姓名、電話或留言內容。我們不會用它在其他網站向您顯示廣告。",
         ],
       },
       {
         heading: "地圖與 cookie",
         paragraphs: [
-          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。本網站自己不會設定任何其他 cookie。首頁和交通接送頁面也會顯示 OpenStreetMap 的地圖。地圖載入時，OpenStreetMap 會取得您的 IP 位址以傳送地圖圖片，但不會設定 cookie。您在接送查詢中輸入的郵遞區號只會留在您的瀏覽器裡，不會傳送到任何地方。",
+          "首頁和聯絡頁面會顯示 Google 地圖。地圖載入時，Google 可能會取得您的 IP 位址，也可能會設定 cookie，這適用 Google 自己的隱私權政策。除了上面提到的 Google Ads 標記之外，本網站自己不會設定任何其他 cookie。首頁和交通接送頁面也會顯示 OpenStreetMap 的地圖。地圖載入時，OpenStreetMap 會取得您的 IP 位址以傳送地圖圖片，但不會設定 cookie。您在接送查詢中輸入的郵遞區號只會留在您的瀏覽器裡，不會傳送到任何地方。",
         ],
       },
       {

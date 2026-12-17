@@ -653,6 +653,7 @@ export const es: Content = {
         label: "¿En qué podemos ayudarle? (opcional)",
         placeholder: "Cuéntenos un poco sobre la persona que necesita el cuidado.",
       },
+      language: { label: "Language to call you in", default: "English", options: ["English", "Русский", "中文"] },
       honeypot: { label: "Deje este campo vacío" },
     },
     required: "Obligatorio",
