@@ -654,7 +654,7 @@ export const en = {
     },
     qualifyPrompt: {
       heading: "Not sure if this is a fit?",
-      text: "Answer four short questions and we will point you to the next step. It takes about a minute.",
+      text: "Answer five short questions and we will point you to the next step. It takes about a minute.",
     },
     cta: {
       heading: "Ready to start?",
@@ -708,12 +708,12 @@ export const en = {
     meta: {
       title: "Do I qualify?",
       description:
-        "Answer four short questions to see whether Golden Days in West Sacramento may be a good fit.",
+        "Answer five short questions to see whether Golden Days in West Sacramento may be a good fit.",
     },
     intro: {
       heading: "See if Golden Days may be right for you or your loved one.",
       reassurance:
-        "This takes about a minute. It is not an application and not a final decision. We do not ask for your name or any health information, and your answers stay on this page. We do not collect or store them.",
+        "This takes about a minute. It is not an application and not a final decision. We do not ask for your name or any health details, and your answers stay on this page. We do not collect or store them.",
       startLabel: "Start the questions",
     },
     progressLabel: "Question {current} of {total}",
@@ -736,6 +736,10 @@ export const en = {
         help: "We usually serve West Sacramento, Sacramento (including Natomas), Carmichael, North Highlands and Rio Linda. Farther areas such as Elk Grove, Roseville, Rancho Cordova or Antelope depend on the day's route. If you are not sure, choose Not sure and we will check.",
       },
       {
+        text: "Do they have a health condition that makes daytime care helpful?",
+        help: "For example memory loss or dementia, diabetes, a past stroke, heart or lung problems, or trouble with walking or balance. You do not need to tell us what it is. If you are not sure, choose Not sure.",
+      },
+      {
         text: "Can they take part in group activities during the day without needing one-on-one help?",
         help: "Group activities include music, games, and meals together. We do not provide one-on-one care. People take part in their own way, and some also need medical attention during the day. If you are not sure they could manage a group setting, choose Not sure.",
       },
@@ -747,8 +751,8 @@ export const en = {
     results: {
       announcement: "Here are your results.",
       goodFit: {
-        heading: "Good news. You are a good fit for Golden Days.",
-        text: "Call us or schedule a tour, and we will help with the next steps.",
+        heading: "Good news. Golden Days may be a good fit.",
+        text: "Your health plan makes the final decision. Call us or schedule a tour, and we will help with the next steps.",
       },
       notFit: {
         heading: "Golden Days may not be the right fit.",
@@ -756,7 +760,7 @@ export const en = {
       },
       unsure: {
         heading: "We are not sure yet, and that is okay.",
-        text: "Many families are unsure at the start. Call us and we will go through your situation together. Some answers can change with the right paperwork or coverage. If every answer is yes, you are a good fit.",
+        text: "Many families are unsure at the start. Call us and we will go through your situation together. Some answers can change with the right paperwork or coverage.",
       },
       enrollmentLinkLabel: "Read how enrollment works",
       startOverLabel: "Start over",
