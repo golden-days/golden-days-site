@@ -641,7 +641,7 @@ export const zh: Content = {
     },
     qualifyPrompt: {
       heading: "不確定是否適合？",
-      text: "回答四個簡短的問題，我們會告訴您下一步。大約只需要一分鐘。",
+      text: "回答五個簡短的問題，我們會告訴您下一步。大約只需要一分鐘。",
     },
     cta: {
       heading: "準備好開始了嗎？",
@@ -695,12 +695,12 @@ export const zh: Content = {
     meta: {
       title: "我適合嗎？",
       description:
-        "回答四個簡短的問題，看看 Golden Days（West Sacramento）是否適合您。",
+        "回答五個簡短的問題，看看 Golden Days（West Sacramento）是否適合您。",
     },
     intro: {
       heading: "看看 Golden Days 是否適合您或您的家人。",
       reassurance:
-        "大約只需要一分鐘。這不是申請，也不是最終決定。我們不會詢問您的姓名或健康資料，您的答案只會留在這個頁面上。我們不會收集或儲存。",
+        "大約只需要一分鐘。這不是申請，也不是最終決定。我們不會詢問您的姓名或健康細節，您的答案只會留在這個頁面上。我們不會收集或儲存。",
       startLabel: "開始回答問題",
     },
     progressLabel: "第 {current} 題，共 {total} 題",
@@ -723,6 +723,10 @@ export const zh: Content = {
         help: "我們通常服務 West Sacramento、Sacramento（包括 Natomas）、Carmichael、North Highlands 和 Rio Linda。較遠的地區，例如 Elk Grove、Roseville、Rancho Cordova 或 Antelope，要看當天的路線。如果您不確定，請選擇「不確定」，我們會幫您確認。",
       },
       {
+        text: "這個人是否有健康狀況，讓白天的照護對他有幫助？",
+        help: "例如記憶力退化或失智、糖尿病、曾經中風、心臟或肺部問題，或走路、平衡有困難。您不需要告訴我們是哪一種。如果您不確定，請選擇「不確定」。",
+      },
+      {
         text: "這個人白天能參加團體活動，而不需要一對一的協助嗎？",
         help: "團體活動包括音樂、遊戲和一起用餐。我們不提供一對一照護。每個人參加的方式不同，有些人白天也需要護理協助。如果您不確定這個人在團體中是否適應，請選擇「不確定」。",
       },
@@ -734,8 +738,8 @@ export const zh: Content = {
     results: {
       announcement: "這是您的結果。",
       goodFit: {
-        heading: "好消息。Golden Days 很適合您。",
-        text: "請打電話給我們或預約參觀，我們會協助您完成後續步驟。",
+        heading: "好消息。Golden Days 可能很適合您。",
+        text: "最後由您的健康保險計劃決定。請打電話給我們或預約參觀，我們會協助您完成後續步驟。",
       },
       notFit: {
         heading: "Golden Days 可能不太適合。",
@@ -743,7 +747,7 @@ export const zh: Content = {
       },
       unsure: {
         heading: "我們目前還不確定，這很正常。",
-        text: "許多家庭一開始都不確定。請打電話給我們，我們會與您一起檢視您的情況。有些答案在備齊文件或保險後可能會改變。如果所有問題您都回答「是」，Golden Days 就很適合您。",
+        text: "許多家庭一開始都不確定。請打電話給我們，我們會與您一起檢視您的情況。有些答案在備齊文件或保險後可能會改變。",
       },
       enrollmentLinkLabel: "了解報名過程",
       startOverLabel: "重新開始",
