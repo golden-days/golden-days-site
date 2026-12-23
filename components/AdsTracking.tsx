@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { adsId, rememberSource, trackLead } from "@/lib/track";
 
 /**
- * Google Ads tag (only when NEXT_PUBLIC_GOOGLE_ADS_ID is set) and lead counting:
+ * Google Ads tag (AW-18635128452) and lead counting:
  * every tap on a phone link counts as a call lead. Ads personalization and
  * remarketing are turned off.
  */

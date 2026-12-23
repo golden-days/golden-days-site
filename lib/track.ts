@@ -2,10 +2,10 @@
  * Lead counting for the Google Ads trial.
  *
  * Sends only an event name (never a name, phone number or message) to Google Ads,
- * and only when NEXT_PUBLIC_GOOGLE_ADS_ID is set. Health ad rules: no remarketing,
+ * using the Golden Days Ads account tag (AW-18635128452; not a secret). Health ad rules: no remarketing,
  * no enhanced conversions, no personal data.
  */
-export const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+export const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18635128452";
 const formLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL;
 const callLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL;
 

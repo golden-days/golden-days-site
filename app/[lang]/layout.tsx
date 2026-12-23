@@ -105,7 +105,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Analytics />
         {/* Page loading speed for real visitors (no cookies). Switch it on in the Vercel project: Speed Insights tab. */}
         <SpeedInsights />
-        {/* Google Ads lead counting. Off until NEXT_PUBLIC_GOOGLE_ADS_ID is set in Vercel. */}
+        {/* Google Ads tag + lead counting (account AW-18635128452, see lib/track.ts). */}
         <AdsTracking />
       </body>
     </html>
