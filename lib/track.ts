@@ -6,7 +6,7 @@
  * no enhanced conversions, no personal data.
  */
 export const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18635128452";
-const formLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL;
+const formLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL || "94boCJ3W5tgdEIT99bVF"; // "Website form lead" conversion
 const callLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL;
 
 type Gtag = (...args: unknown[]) => void;
