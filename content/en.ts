@@ -44,7 +44,7 @@ export const en = {
     addressLines: ["1215 Merkley Ave", "West Sacramento, CA 95691"],
     addressOneLine: "1215 Merkley Ave, West Sacramento, CA 95691",
     hoursLabel: "Hours",
-    hours: "Facility hours: Monday to Friday, 8:00 AM to 4:00 PM",
+    hours: "Facility hours: Monday to Friday, 8:00 AM to 4:30 PM",
     enrollHours: "Enrollment and tours: please call 8:00 AM to 4:00 PM",
     programHours: "Program hours for participants: Monday to Friday, 8:30 AM to 2:00 PM",
     hoursNote: "Closed Saturday and Sunday. Also closed on Thanksgiving, Christmas Day, New Year's Day, and the Fourth of July.",
