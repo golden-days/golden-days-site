@@ -28,7 +28,7 @@ export const es: Content = {
     addressLines: ["1215 Merkley Ave", "West Sacramento, CA 95691"],
     addressOneLine: "1215 Merkley Ave, West Sacramento, CA 95691",
     hoursLabel: "Horario",
-    hours: "Horario del centro: de lunes a viernes, de 8:00 a. m. a 4:00 p. m.",
+    hours: "Horario del centro: de lunes a viernes, de 8:00 a. m. a 4:30 p. m.",
     enrollHours: "Inscripción y visitas: llame de 8:00 a. m. a 3:00 p. m.",
     programHours: "Horario del programa para participantes: de lunes a viernes, de 8:30 a. m. a 2:00 p. m.",
     hoursNote:
